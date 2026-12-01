@@ -18,6 +18,22 @@ return {
 
       -- Open the quickfix window for errors only, not warnings
       vim.g.vimtex_quickfix_open_on_warning = 0
+
+      -- Editing settings carried over from TeXstudio
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("tex_editing", { clear = true }),
+        pattern = "tex",
+        callback = function()
+          -- Check spelling (VimTeX skips commands and math)
+          vim.opt_local.spell = true
+          vim.opt_local.spelllang = "en_us"
+          -- Soft-wrap long lines at word boundaries
+          vim.opt_local.wrap = true
+          vim.opt_local.linebreak = true
+          -- Indent with spaces
+          vim.opt_local.expandtab = true
+        end,
+      })
     end,
   },
 }
