@@ -7,6 +7,10 @@ return {
       -- Compiler: latexmk, with LuaLaTeX as the default engine
       vim.g.vimtex_compiler_latexmk_engines = { _ = "-lualatex" }
 
+      -- Put all build output (PDF included) in <project>/auxiliary.
+      -- A project's .latexmkrc can override this with its own $out_dir.
+      vim.g.vimtex_compiler_latexmk = { out_dir = "auxiliary" }
+
       -- Viewer: Okular with SyncTeX forward search
       vim.g.vimtex_view_method = "general"
       vim.g.vimtex_view_general_viewer = "okular"
